@@ -1,0 +1,16 @@
+node_modules/
+*.log
+
+# Artefatos de verificação
+local-*.png
+live-*.png
+diff-*.png
+crop-*.png
+
+# Editor
+.vscode/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
