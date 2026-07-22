@@ -42,14 +42,23 @@ O FAQ usa `<details>`/`<summary>` nativo e não precisa de JavaScript.
 
 Não havia GTM nem Google Analytics na página original.
 
-## Correção aplicada
+## Correções aplicadas
 
-No breakpoint `max-width: 767px` o Elementor reescrevia `font-size` da headline do
-hero para 27px sem redefinir o `line-height`, que continuava preso em 54px (ratio 2.0)
-e deixava as duas linhas visivelmente descoladas. O `line-height` foi normalizado para
-`1.1`, o mesmo ratio do desktop.
+A headline do hero tinha a entrelinha quebrada em duas faixas de largura — dois
+defeitos herdados do original, ambos reproduzíveis no site ao vivo:
 
-Essa é a **única** diferença proposital em relação ao site original.
+- **Acima de 1366px** não havia `line-height` próprio, então valia a variável global
+  `--e-global-typography-primary-line-height`, definida em `post-9.css` como `1.2px`
+  (alguém digitou `1.2` com a unidade em `px` em vez de `em`). O bloco colapsava para
+  2px de altura e as duas linhas se sobrepunham.
+- **Em `max-width: 767px`** o Elementor reescrevia `font-size` para 27px sem redefinir
+  o `line-height`, que ficava preso em 54px (ratio 2.0) e descolava as linhas.
+
+Ambos foram normalizados para `line-height: 1.1` — o mesmo ratio que a faixa de 1366px
+já usava — direto no seletor da headline, sem mexer na variável global (que afeta outros
+títulos). Verificado de 390px a 1920px: ratio 1.10 constante.
+
+Essas são as **únicas** diferenças propositais em relação ao site original.
 
 ## Verificação
 
